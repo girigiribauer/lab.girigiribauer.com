@@ -74,9 +74,11 @@
   var trail = null;
   var trailAt = 0;
 
-  window.addEventListener('pointermove', function (ev) {
-    if (ev.pointerType !== 'mouse') return;
+  window.addEventListener('pointerdown', function () {
+    trail = null;
+  });
 
+  window.addEventListener('pointermove', function (ev) {
     if (getComputedStyle(root).display === 'none') return;
 
     var pts = ev.getCoalescedEvents ? ev.getCoalescedEvents() : [];

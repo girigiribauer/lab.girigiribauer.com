@@ -26,6 +26,9 @@ export function interactScript(config) {
 
   var SLOP = 6;
   var WHEEL_LINE = 16;
+  var GLIDE_TAU = 70;
+  var GLIDE_MIN = 0.03;
+  var GLIDE_MAX = 2.5;
 
   var center = { x: cfg.center.x, y: cfg.center.y };
   var focus = cfg.focus;
@@ -79,6 +82,11 @@ export function interactScript(config) {
   var anim = null;
   var ring = null;
   var raf = 0;
+  var vx = 0;
+  var vy = 0;
+  var vAt = 0;
+  var gliding = false;
+  var backTarget = null;
 
   function bezier(p) {
     var x1 = p[0], y1 = p[1], x2 = p[2], y2 = p[3];
@@ -200,16 +208,18 @@ export function interactScript(config) {
 
   function placeBack() {
     if (!back) return;
-    var k = scale();
+    var cx = backTarget ? backTarget.x : center.x;
+    var cy = backTarget ? backTarget.y : center.y;
+    var k = backTarget ? fit() / backTarget.w : scale();
     var w = window.innerWidth || cfg.indexWidth;
     var h = window.innerHeight || cfg.indexWidth;
     var wide = w >= h;
-    var mx = Math.ceil((center.x - w / 2 / k) / cfg.step) + (wide ? cfg.backInset : 0);
-    var my = Math.ceil((center.y - h / 2 / k) / cfg.step) + (wide ? 0 : cfg.backInset);
+    var mx = Math.ceil((cx - w / 2 / k) / cfg.step) + (wide ? cfg.backInset : 0);
+    var my = Math.ceil((cy - h / 2 / k) / cfg.step) + (wide ? 0 : cfg.backInset);
     back.setAttribute(
       'transform',
-      'translate(' + (w / 2 + (mx * cfg.step - center.x) * k) + ' ' +
-        (h / 2 + (my * cfg.step - center.y) * k) + ') scale(' + k + ')'
+      'translate(' + (w / 2 + (mx * cfg.step - cx) * k) + ' ' +
+        (h / 2 + (my * cfg.step - cy) * k) + ') scale(' + k + ')'
     );
   }
 
@@ -325,6 +335,9 @@ export function interactScript(config) {
 
     var from = { x: center.x, y: center.y, w: width };
     var start = 0;
+    backTarget = focus
+      ? { x: tx, y: ty, w: tw }
+      : { x: center.x, y: center.y, w: width };
     anim = function (now) {
       if (!start) start = now;
       var t = Math.min(1, (now - start) / cfg.zoomMs);
@@ -335,6 +348,7 @@ export function interactScript(config) {
       apply();
       if (t >= 1) {
         anim = null;
+        backTarget = null;
         wrap();
         apply();
       }
@@ -358,9 +372,45 @@ export function interactScript(config) {
     history.pushState({ focus: null }, '', '/');
   }
 
+  function glide() {
+    if (calm && calm.matches) return;
+    var speed = Math.hypot(vx, vy);
+    if (speed < GLIDE_MIN) return;
+    if (speed > GLIDE_MAX) {
+      vx = (vx / speed) * GLIDE_MAX;
+      vy = (vy / speed) * GLIDE_MAX;
+    }
+
+    var last = 0;
+    gliding = true;
+    anim = function (now) {
+      if (!last) last = now;
+      var dt = Math.min(now - last, 64);
+      last = now;
+      center.x += vx * dt;
+      center.y += vy * dt;
+      var decay = Math.exp(-dt / GLIDE_TAU);
+      vx *= decay;
+      vy *= decay;
+      wrap();
+      apply();
+      if (Math.hypot(vx, vy) < GLIDE_MIN) {
+        anim = null;
+        gliding = false;
+      }
+    };
+    kick();
+  }
+
   root.addEventListener('pointerdown', function (ev) {
     if (ev.button !== 0) return;
     moved = 0;
+    if (gliding) {
+      anim = null;
+      gliding = false;
+    }
+    vx = vy = 0;
+    vAt = 0;
     drag = { x: ev.clientX, y: ev.clientY, pan: !focus };
 
     if (!(ev.target.closest && ev.target.closest('#stage a[href]'))) {
@@ -373,8 +423,10 @@ export function interactScript(config) {
   });
 
   window.addEventListener('pointerup', function () {
+    var panned = drag && drag.pan;
     drag = null;
     root.classList.remove('grabbing');
+    if (panned) glide();
   });
 
   root.addEventListener('dragstart', function (ev) {
@@ -398,6 +450,10 @@ export function interactScript(config) {
         var s = scale();
         center.x -= dx / s;
         center.y -= dy / s;
+        var dt = vAt ? Math.min(Math.max(ev.timeStamp - vAt, 1), 64) : 16;
+        vAt = ev.timeStamp;
+        vx = vx * 0.6 + (-dx / s / dt) * 0.4;
+        vy = vy * 0.6 + (-dy / s / dt) * 0.4;
         wrap();
         apply();
         clearHover();

@@ -19,7 +19,7 @@ export function prefixIds(source, prefix) {
   const { data } = optimize(source, {
     multipass: false,
     plugins: [
-      { name: 'cleanupIds', params: { remove: true, minify: false } },
+      { name: 'cleanupIds', params: { remove: false, minify: false } },
       {
         name: 'prefixIds',
         params: { prefix, delim: '-', prefixIds: true, prefixClassNames: true },
