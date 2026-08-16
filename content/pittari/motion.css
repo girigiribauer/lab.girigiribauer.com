@@ -1,0 +1,10 @@
+[data-item='pittari'] [data-bar] {
+  width: 0;
+  transition: width 900ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+[data-item='pittari'] [data-hit]:hover [data-bar],
+[data-item='pittari'] [data-hit]:active [data-bar] {
+  width: 1000px;
+  transition: width 60ms ease-out;
+}

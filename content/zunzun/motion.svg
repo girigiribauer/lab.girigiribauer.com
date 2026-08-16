@@ -1,0 +1,52 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+  <title>ずんずん</title>
+  <desc>円を拡大してるだけなのに、前にズンズン進む感がする</desc>
+  <rect x="0" y="0" width="1000" height="1000" fill="#000000"/>
+  <g data-rings="">
+    <circle data-ring="1" cx="500" cy="500" r="720" stroke="#F3F3F3" stroke-width="30" fill="none" opacity="0.492"/>
+    <circle data-ring="2" cx="500" cy="500" r="360" stroke="#F3F3F3" stroke-width="15" fill="none" opacity="0.873"/>
+    <circle data-ring="3" cx="500" cy="500" r="240" stroke="#F3F3F3" stroke-width="10" fill="none"/>
+    <circle data-ring="4" cx="500" cy="500" r="180" stroke="#F3F3F3" stroke-width="7.5" fill="none"/>
+    <circle data-ring="5" cx="500" cy="500" r="144" stroke="#F3F3F3" stroke-width="6" fill="none"/>
+    <circle data-ring="6" cx="500" cy="500" r="120" stroke="#F3F3F3" stroke-width="5" fill="none"/>
+    <circle data-ring="7" cx="500" cy="500" r="102.857" stroke="#F3F3F3" stroke-width="4.286" fill="none"/>
+    <circle data-ring="8" cx="500" cy="500" r="90" stroke="#F3F3F3" stroke-width="3.75" fill="none"/>
+    <circle data-ring="9" cx="500" cy="500" r="80" stroke="#F3F3F3" stroke-width="3.333" fill="none"/>
+    <circle data-ring="10" cx="500" cy="500" r="72" stroke="#F3F3F3" stroke-width="3" fill="none"/>
+    <circle data-ring="11" cx="500" cy="500" r="65.455" stroke="#F3F3F3" stroke-width="2.727" fill="none"/>
+    <circle data-ring="12" cx="500" cy="500" r="60" stroke="#F3F3F3" stroke-width="2.5" fill="none"/>
+    <circle data-ring="13" cx="500" cy="500" r="55.385" stroke="#F3F3F3" stroke-width="2.308" fill="none"/>
+    <circle data-ring="14" cx="500" cy="500" r="51.429" stroke="#F3F3F3" stroke-width="2.143" fill="none"/>
+    <circle data-ring="15" cx="500" cy="500" r="48" stroke="#F3F3F3" stroke-width="2" fill="none"/>
+    <circle data-ring="16" cx="500" cy="500" r="45" stroke="#F3F3F3" stroke-width="1.875" fill="none"/>
+    <circle data-ring="17" cx="500" cy="500" r="42.353" stroke="#F3F3F3" stroke-width="1.765" fill="none"/>
+    <circle data-ring="18" cx="500" cy="500" r="40" stroke="#F3F3F3" stroke-width="1.667" fill="none"/>
+    <circle data-ring="19" cx="500" cy="500" r="37.895" stroke="#F3F3F3" stroke-width="1.579" fill="none"/>
+    <circle data-ring="20" cx="500" cy="500" r="36" stroke="#F3F3F3" stroke-width="1.5" fill="none"/>
+    <circle data-ring="21" cx="500" cy="500" r="34.286" stroke="#F3F3F3" stroke-width="1.429" fill="none"/>
+    <circle data-ring="22" cx="500" cy="500" r="32.727" stroke="#F3F3F3" stroke-width="1.364" fill="none"/>
+    <circle data-ring="23" cx="500" cy="500" r="31.304" stroke="#F3F3F3" stroke-width="1.304" fill="none"/>
+    <circle data-ring="24" cx="500" cy="500" r="30" stroke="#F3F3F3" stroke-width="1.25" fill="none"/>
+    <circle data-ring="25" cx="500" cy="500" r="28.8" stroke="#F3F3F3" stroke-width="1.2" fill="none"/>
+    <circle data-ring="26" cx="500" cy="500" r="27.692" stroke="#F3F3F3" stroke-width="1.154" fill="none"/>
+    <circle data-ring="27" cx="500" cy="500" r="26.667" stroke="#F3F3F3" stroke-width="1.111" fill="none"/>
+    <circle data-ring="28" cx="500" cy="500" r="25.714" stroke="#F3F3F3" stroke-width="1.071" fill="none"/>
+    <circle data-ring="29" cx="500" cy="500" r="24.828" stroke="#F3F3F3" stroke-width="1.034" fill="none"/>
+    <circle data-ring="30" cx="500" cy="500" r="24" stroke="#F3F3F3" stroke-width="1" fill="none"/>
+    <circle data-ring="31" cx="500" cy="500" r="23.226" stroke="#F3F3F3" stroke-width="0.968" fill="none" opacity="0.903"/>
+    <circle data-ring="32" cx="500" cy="500" r="22.5" stroke="#F3F3F3" stroke-width="0.938" fill="none" opacity="0.812"/>
+    <circle data-ring="33" cx="500" cy="500" r="21.818" stroke="#F3F3F3" stroke-width="0.909" fill="none" opacity="0.727"/>
+    <circle data-ring="34" cx="500" cy="500" r="21.176" stroke="#F3F3F3" stroke-width="0.882" fill="none" opacity="0.647"/>
+    <circle data-ring="35" cx="500" cy="500" r="20.571" stroke="#F3F3F3" stroke-width="0.857" fill="none" opacity="0.571"/>
+    <circle data-ring="36" cx="500" cy="500" r="20" stroke="#F3F3F3" stroke-width="0.833" fill="none" opacity="0.5"/>
+    <circle data-ring="37" cx="500" cy="500" r="19.459" stroke="#F3F3F3" stroke-width="0.811" fill="none" opacity="0.432"/>
+    <circle data-ring="38" cx="500" cy="500" r="18.947" stroke="#F3F3F3" stroke-width="0.789" fill="none" opacity="0.368"/>
+    <circle data-ring="39" cx="500" cy="500" r="18.462" stroke="#F3F3F3" stroke-width="0.769" fill="none" opacity="0.308"/>
+    <circle data-ring="40" cx="500" cy="500" r="18" stroke="#F3F3F3" stroke-width="0.75" fill="none" opacity="0.25"/>
+    <circle data-ring="41" cx="500" cy="500" r="17.561" stroke="#F3F3F3" stroke-width="0.732" fill="none" opacity="0.195"/>
+    <circle data-ring="42" cx="500" cy="500" r="17.143" stroke="#F3F3F3" stroke-width="0.714" fill="none" opacity="0.143"/>
+    <circle data-ring="43" cx="500" cy="500" r="16.744" stroke="#F3F3F3" stroke-width="0.698" fill="none" opacity="0.093"/>
+    <circle data-ring="44" cx="500" cy="500" r="16.364" stroke="#F3F3F3" stroke-width="0.682" fill="none" opacity="0.045"/>
+    <circle data-ring="45" cx="500" cy="500" r="16" stroke="#F3F3F3" stroke-width="0.667" fill="none" opacity="0"/>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+export default [
+  {
+    files: ['src/**/*.mjs', 'tests/**/*.mjs', 'dev.mjs'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'module',
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+        URL: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+      },
+    },
+    linterOptions: { reportUnusedDisableDirectives: true },
+    rules: {
+      'no-undef': 'error',
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
+      'no-dupe-keys': 'error',
+      'no-dupe-args': 'error',
+      'no-unreachable': 'error',
+      'no-constant-condition': 'error',
+      'no-self-compare': 'error',
+      'no-fallthrough': 'error',
+      'require-atomic-updates': 'error',
+    },
+  },
+  {
+    files: ['content/*/motion.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: {
+        window: 'readonly',
+        document: 'readonly',
+        screen: 'readonly',
+        matchMedia: 'readonly',
+        requestAnimationFrame: 'readonly',
+        cancelAnimationFrame: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        DOMPoint: 'readonly',
+        Float32Array: 'readonly',
+        Uint8Array: 'readonly',
+        getComputedStyle: 'readonly',
+        performance: 'readonly',
+      },
+    },
+    rules: {
+      'no-undef': 'error',
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
+      'no-dupe-keys': 'error',
+      'no-unreachable': 'error',
+      'no-redeclare': 'error',
+    },
+  },
+];

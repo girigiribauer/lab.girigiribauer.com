@@ -1,0 +1,8 @@
+# 一覧に並べる順。1行に1つ、ディレクトリ名を書く。
+# 並び順はコンテンツ同士の関係なので、コンテンツのファイルではなくここが持つ。
+introduction
+pittari
+zunzun
+zanzou
+cafewall
+purun

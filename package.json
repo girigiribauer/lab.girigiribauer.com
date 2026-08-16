@@ -1,0 +1,26 @@
+{
+  "name": "lab.girigiribauer.com",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node --watch dev.mjs",
+    "test": "npm run lint && node tests/inline.test.mjs && node tests/geometry.test.mjs && node tests/build.test.mjs",
+    "lint": "eslint src tests dev.mjs content"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@rgrove/parse-xml": "^4.2.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.8.1",
+    "svgo": "^3.3.2"
+  },
+  "browserslist": [
+    "chrome >= 88",
+    "edge >= 88",
+    "firefox >= 94",
+    "safari >= 15.4",
+    "ios_saf >= 15.4"
+  ]
+}

@@ -1,0 +1,31 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+  <title>ざんぞう</title>
+  <desc>モーションブラーとスメアエフェクトを見比べる</desc>
+  <defs>
+    <filter data-blur-filter="" id="ballBlur" filterUnits="userSpaceOnUse"
+            x="-700" y="-200" width="900" height="400" color-interpolation-filters="sRGB">
+      <feGaussianBlur data-blur="" stdDeviation="0 0"/>
+    </filter>
+  </defs>
+  <rect data-field="" x="0" y="0" width="1000" height="1000" fill="none" pointer-events="all"/>
+  <path data-corners="" fill="none" stroke="#F3F3F3" stroke-width="4"
+        d="M20 2H60M2 20V60M940 2H980M998 20V60M20 998H60M2 940V980M940 998H980M998 940V980"/>
+  <g data-menu="">
+    <g data-opt="none" opacity="1">
+      <circle cx="401" cy="960" r="27.5" fill="none" stroke="#F3F3F3" stroke-width="5"/>
+    </g>
+    <g data-opt="blur" opacity="0.3">
+      <circle opacity="0.5" cx="481" cy="960" r="27.5" fill="none" stroke="#F3F3F3" stroke-width="5"/>
+      <circle cx="497" cy="960" r="27.5" fill="none" stroke="#F3F3F3" stroke-width="5"/>
+    </g>
+    <g data-opt="smear" opacity="0.3">
+      <path opacity="0.5" transform="translate(547.75 936)" fill="none" stroke="#F3F3F3" stroke-width="5"
+            d="M34 2.5C45.8741 2.5 55.5 12.1259 55.5 24C55.5 35.8741 45.8741 45.5 34 45.5C27.9329 45.5 19.891 42.9986 13.3691 38.8594C6.74125 34.6528 2.5 29.307 2.5 24C2.5 18.693 6.74125 13.3472 13.3691 9.14062C19.891 5.00138 27.9329 2.5 34 2.5Z"/>
+      <circle cx="599" cy="960" r="27.5" fill="none" stroke="#F3F3F3" stroke-width="5"/>
+    </g>
+  </g>
+  <g data-mover="" transform="translate(623 452)">
+    <path data-trail="" d="" fill="#F3F3F3"/>
+    <circle data-ball="" cx="0" cy="0" r="60" fill="#F3F3F3"/>
+  </g>
+</svg>
