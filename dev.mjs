@@ -54,8 +54,12 @@ const server = createServer(async (req, res) => {
 
   const file = await resolveFile(req.url ?? '/');
   if (!file) {
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end('404\n');
+    const fallback = await resolveFile('/404.svg');
+    res.writeHead(404, {
+      'content-type': fallback ? 'image/svg+xml' : 'text/plain; charset=utf-8',
+      'cache-control': 'no-store',
+    });
+    res.end(fallback ? await readFile(fallback) : '404\n');
     return;
   }
 

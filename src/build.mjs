@@ -8,6 +8,7 @@ import { loadItems } from './content.mjs';
 import { minifyDocument } from './minify.mjs';
 import { ogImage, ogPage } from './ogp.mjs';
 import { prefixIds } from './prefix.mjs';
+import { notFoundTemplate } from './templates/notfound.svg.mjs';
 import { planeTemplate } from './templates/plane.svg.mjs';
 import { validate } from './validate.mjs';
 
@@ -138,6 +139,9 @@ export async function build() {
     );
     await emitOgp(item, `/items/${item.slug}/`, written);
   }
+
+  const art = await readFile(join(ROOT, 'src', 'notfound.svg'), 'utf8');
+  written.push(await emit('404.svg', stamp(notFoundTemplate({ art }))));
 
   written.push(await write('robots.txt', robotsTxt(), 'utf8'));
   written.push(await write('sitemap.xml', sitemapXml(items), 'utf8'));
