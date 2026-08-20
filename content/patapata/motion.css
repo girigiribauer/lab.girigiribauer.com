@@ -1,0 +1,44 @@
+[data-item='patapata'] [data-cell] {
+  fill: #454545;
+  stroke: #000000;
+  stroke-width: 6;
+  paint-order: stroke;
+}
+
+[data-item='patapata'] [data-cell][data-on] {
+  fill: #F3F3F3;
+}
+
+[data-item='patapata'] [data-cell][data-hold] {
+  transform: scale(1.2);
+  transition: transform 90ms ease-out;
+}
+
+[data-item='patapata'] [data-reset] {
+  cursor: pointer;
+}
+
+[data-item='patapata'] [data-star] {
+  opacity: 0;
+  transform: scaleX(0);
+  transition: transform 200ms ease-out, opacity 120ms ease-out;
+}
+
+[data-item='patapata'] [data-board][data-clear] [data-star] {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-item='patapata'] [data-cell] {
+    transition: none;
+  }
+
+  [data-item='patapata'] [data-cell][data-hold] {
+    transform: none;
+  }
+
+  [data-item='patapata'] [data-star] {
+    transition: opacity 120ms ease-out;
+  }
+}

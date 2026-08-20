@@ -3,6 +3,8 @@ export const SITE = 'ばうあーらぼ';
 
 export const HOST = 'lab.girigiribauer.com';
 
+export const COVER = 'introduction';
+
 export const UI_LINE = 2;
 
 export const PALETTE = {

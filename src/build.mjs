@@ -3,7 +3,7 @@ import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { HOST, SITE, dummyShape } from './compose.mjs';
+import { COVER, HOST, SITE, dummyShape } from './compose.mjs';
 import { loadItems } from './content.mjs';
 import { minifyDocument } from './minify.mjs';
 import { ogImage, ogPage } from './ogp.mjs';
@@ -125,7 +125,9 @@ export async function build() {
 
   const written = [];
   written.push(await emit('index.svg', stamp(planeTemplate({ items, shape: shapeFactory(items) }))));
-  await emitOgp({ title: SITE, desc: items[0].desc, still: items[0].still, aspect: items[0].aspect }, '/', written);
+  const cover = items.find((item) => item.slug === COVER);
+  if (!cover) throw new Error(`content/${COVER}: トップの OGP に使う指定ですが content にありません`);
+  await emitOgp({ title: SITE, desc: cover.desc, still: cover.still, aspect: cover.aspect }, '/', written);
 
   for (const item of items) {
     written.push(
