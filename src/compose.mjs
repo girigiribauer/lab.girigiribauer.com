@@ -21,6 +21,11 @@ export const FADE_MS = 220;
 
 export const EASING = [0.45, 0, 0.35, 1];
 
+export const ANALYTICS = {
+  origin: 'https://analytics.girigiribauer.com',
+  websiteId: 'c230e10b-3b1d-4c80-827c-b88f1af1b2db',
+};
+
 export const cssEasing = () => `cubic-bezier(${EASING.join(', ')})`;
 
 const XML_PROLOG = /^\s*(?:<\?xml[\s\S]*?\?>\s*|<!DOCTYPE[\s\S]*?>\s*)*/;
@@ -56,8 +61,13 @@ ${state}
 ${body}
 </svg>
 </svg>
-${overlay}${script}</svg>
+${overlay}${script}${analyticsTag()}</svg>
 `;
+}
+
+function analyticsTag() {
+  const { origin, websiteId } = ANALYTICS;
+  return `<script href="${origin}/script.js" data-website-id="${websiteId}" data-host-url="${origin}" data-domains="${HOST}"/>\n`;
 }
 
 function findRootSvgTag(source) {
