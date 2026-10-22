@@ -1,0 +1,12 @@
+[data-item='tsurukusa'] [data-garden] {
+  fill: #F3F3F3;
+}
+
+[data-item='tsurukusa'] [data-rest] {
+  fill: #F3F3F3;
+  transition: opacity 260ms ease-out;
+}
+
+[data-item='tsurukusa'] [data-rest][data-gone] {
+  opacity: 0;
+}

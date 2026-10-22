@@ -122,6 +122,9 @@ export function interactScript(config) {
     var vh = window.innerHeight || cfg.margin * 10;
     var m = Math.min(cfg.margin, vw * 0.2, vh * 0.2);
     var k = Math.min((vw - m * 2) / c.artW, (vh - m * 2) / c.artH);
+    var room = cfg.step * 2 * (1 + cfg.backInset);
+    var wide = vw >= vh;
+    k = Math.min(k, (wide ? vw : vh) / ((wide ? c.artW : c.artH) + room));
     return fit() / k;
   }
 
@@ -208,18 +211,19 @@ export function interactScript(config) {
 
   function placeBack() {
     if (!back) return;
-    var cx = backTarget ? backTarget.x : center.x;
-    var cy = backTarget ? backTarget.y : center.y;
+    var art = cellOf(focus);
+    if (!art) return;
     var k = backTarget ? fit() / backTarget.w : scale();
     var w = window.innerWidth || cfg.indexWidth;
     var h = window.innerHeight || cfg.indexWidth;
     var wide = w >= h;
-    var mx = Math.ceil((cx - w / 2 / k) / cfg.step) + (wide ? cfg.backInset : 0);
-    var my = Math.ceil((cy - h / 2 / k) / cfg.step) + (wide ? 0 : cfg.backInset);
+    var gap = cfg.step * k * (1 + cfg.backInset);
+    var sx = w / 2 - (art.artW / 2) * k;
+    var sy = h / 2 - (art.artH / 2) * k;
     back.setAttribute(
       'transform',
-      'translate(' + (w / 2 + (mx * cfg.step - cx) * k) + ' ' +
-        (h / 2 + (my * cfg.step - cy) * k) + ') scale(' + k + ')'
+      'translate(' + (wide ? sx - gap : sx) + ' ' + (wide ? sy : sy - gap) +
+        ') scale(' + k + ')'
     );
   }
 

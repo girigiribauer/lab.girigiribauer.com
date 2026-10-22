@@ -141,8 +141,15 @@ export function planeTemplate({ items, shape, focus = null }) {
   }
 
   const fitRef = fitSpan(REFERENCE.w, REFERENCE.h);
-  const focusWidthOf = (p) =>
-    fitRef / containScale(REFERENCE.w, REFERENCE.h, p.art.width, p.art.height);
+  const focusWidthOf = (p) => {
+    const room = STEP * 2 * (1 + BACK.inset);
+    const wide = REFERENCE.w >= REFERENCE.h;
+    const k = Math.min(
+      containScale(REFERENCE.w, REFERENCE.h, p.art.width, p.art.height),
+      (wide ? REFERENCE.w : REFERENCE.h) / ((wide ? p.art.width : p.art.height) + room)
+    );
+    return fitRef / k;
+  };
   const home = placed[0];
   const center = focused ? focused.center : home.center;
   const span = focused ? focusWidthOf(focused) : indexWidth;
@@ -152,9 +159,10 @@ export function planeTemplate({ items, shape, focus = null }) {
 
   const backCell = (w, h) => {
     const wide = w >= h;
-    const mx = Math.ceil((center.x - w / 2 / k) / STEP) + (wide ? BACK.inset : 0);
-    const my = Math.ceil((center.y - h / 2 / k) / STEP) + (wide ? 0 : BACK.inset);
-    return { x: w / 2 + (mx * STEP - center.x) * k, y: h / 2 + (my * STEP - center.y) * k };
+    const gap = STEP * k * (1 + BACK.inset);
+    const sx = w / 2 - ((focused ? focused.art.width : 0) / 2) * k;
+    const sy = h / 2 - ((focused ? focused.art.height : 0) / 2) * k;
+    return { x: wide ? sx - gap : sx, y: wide ? sy : sy - gap };
   };
   const paperBox = (w, h) => ({
     x: center.x - w / 2 / k - STEP,

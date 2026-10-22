@@ -40,6 +40,7 @@ export default [
         setTimeout: 'readonly',
         clearTimeout: 'readonly',
         DOMPoint: 'readonly',
+        DOMMatrix: 'readonly',
         Float32Array: 'readonly',
         Uint8Array: 'readonly',
         getComputedStyle: 'readonly',
