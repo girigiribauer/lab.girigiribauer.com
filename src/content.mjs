@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { COVER } from './compose.mjs';
 import { inlineUses } from './inline.mjs';
 import { compressShape } from './prefix.mjs';
 
@@ -26,22 +27,28 @@ function aspectOf(svg) {
   return h > 0 ? w / h : undefined;
 }
 
-async function loadOrder(contentDir) {
-  let text;
-  try {
-    text = await readFile(join(contentDir, 'order.txt'), 'utf8');
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    return null;
-  }
+function check(condition, slug, message) {
+  if (!condition) throw new Error(`content/${slug}: ${message}`);
+}
+
+const PUBLISHED = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/;
+
+export function parseOrder(text) {
   return text
     .split('\n')
     .map((line) => line.trim())
-    .filter((line) => line && !line.startsWith('#'));
-}
-
-function check(condition, slug, message) {
-  if (!condition) throw new Error(`content/${slug}: ${message}`);
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => {
+      const [slug, stamp = ''] = line.split(/\s+/);
+      if (slug === COVER) return { slug, published: null };
+      const published = new Date(stamp);
+      check(
+        PUBLISHED.test(stamp) && !Number.isNaN(published.getTime()),
+        slug,
+        'order.txt に公開日時を書いてください（例: 2026-08-16T12:35+09:00）',
+      );
+      return { slug, published };
+    });
 }
 
 export async function loadItems(contentDir) {
@@ -89,16 +96,15 @@ export async function loadItems(contentDir) {
 
   check(items.length > 0, '*', 'アイテムが1つもありません');
 
-  const order = await loadOrder(contentDir);
-  if (order) {
-    const known = new Set(items.map((item) => item.slug));
-    for (const slug of order) check(known.has(slug), slug, 'order.txt にあるが content に無い');
-    for (const item of items) {
-      check(order.includes(item.slug), item.slug, 'order.txt に載っていない');
-    }
-    items.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
-  } else {
-    items.sort((a, b) => a.slug.localeCompare(b.slug));
+  const order = parseOrder(await readFile(join(contentDir, 'order.txt'), 'utf8'));
+  const slugs = order.map((entry) => entry.slug);
+  const known = new Set(items.map((item) => item.slug));
+  for (const slug of slugs) check(known.has(slug), slug, 'order.txt にあるが content に無い');
+  for (const item of items) {
+    const at = slugs.indexOf(item.slug);
+    check(at >= 0, item.slug, 'order.txt に載っていない');
+    item.published = order[at].published;
   }
+  items.sort((a, b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug));
   return items;
 }

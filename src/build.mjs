@@ -3,7 +3,7 @@ import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { COVER, HOST, SITE, dummyShape } from './compose.mjs';
+import { COVER, HOST, SITE, dummyShape, esc } from './compose.mjs';
 import { loadItems } from './content.mjs';
 import { minifyDocument } from './minify.mjs';
 import { ogImage, ogPage } from './ogp.mjs';
@@ -101,6 +101,33 @@ ${[url('/'), ...items.map((item) => url(`/items/${item.slug}/`))].join('\n')}
 `;
 }
 
+export function rssXml(items, desc) {
+  const latest = items.filter((item) => item.slug !== COVER).reverse().sort((a, b) => b.published - a.published);
+  const entry = (item) => {
+    const url = esc(`${ORIGIN}/items/${item.slug}/`);
+    return `    <item>
+      <title>${esc(item.title)}</title>
+      <link>${url}</link>
+      <guid>${url}</guid>
+      <pubDate>${item.published.toUTCString()}</pubDate>
+      <description>${esc(item.desc)}</description>
+    </item>`;
+  };
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${esc(SITE)}</title>
+    <link>${ORIGIN}/</link>
+    <description>${esc(desc)}</description>
+    <language>ja</language>
+    <lastBuildDate>${latest[0].published.toUTCString()}</lastBuildDate>
+    <atom:link href="${ORIGIN}/index.xml" rel="self" type="application/rss+xml"/>
+${latest.map(entry).join('\n')}
+  </channel>
+</rss>
+`;
+}
+
 export function shapeFactory(items) {
   const sources = new Map(
     items.map((item) => [
@@ -145,6 +172,7 @@ export async function build() {
 
   written.push(await write('robots.txt', robotsTxt(), 'utf8'));
   written.push(await write('sitemap.xml', sitemapXml(items), 'utf8'));
+  written.push(await write('index.xml', rssXml(items, cover.desc), 'utf8'));
 
   written.push(...(await copyStatic()));
 
